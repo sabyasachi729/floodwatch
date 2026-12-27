@@ -1,0 +1,110 @@
+{
+ "label": "SAMPLE DATA - real raw payloads fetched at build time (UK + worldwide, all inhabited continents; modelled discharge labelled), sample until a live run",
+ "fetched_at": "2026-12-27T07:11:31.006374+00:00",
+ "sources": [
+  {
+   "name": "UK Environment Agency flood-monitoring API",
+   "url": "https://environment.data.gov.uk/flood-monitoring",
+   "what": "station details (incl. published typical-range levels) + water-level readings, 15-minute, last 7 days",
+   "stations": 22,
+   "readings": 16260,
+   "fetched_at": "2026-12-26T18:44:13+00:00"
+  },
+  {
+   "name": "Open-Meteo forecast API",
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "what": "hourly precipitation + temperature per gauge location, past 7 days + 2 forecast days",
+   "weather_cells": 22,
+   "note": "weather cells cover UK sample; worldwide weather in global_sample.json"
+  },
+  {
+   "name": "OPW waterlevel.ie (Ireland)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 12,
+   "readings": 9407
+  },
+  {
+   "name": "Pegelonline WSV (Germany)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 11,
+   "readings": 8448
+  },
+  {
+   "name": "IMGW-PIB (Poland)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 12,
+   "readings": 12
+  },
+  {
+   "name": "CHMI open data (Czechia)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 12,
+   "readings": 500
+  },
+  {
+   "name": "SYKE hydrology API (Finland)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 6,
+   "readings": 43
+  },
+  {
+   "name": "SMHI hydro observations (Sweden) - measured discharge",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 6,
+   "readings": 588
+  },
+  {
+   "name": "ThaiWater/HII (Thailand)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 12,
+   "readings": 2603
+  },
+  {
+   "name": "USGS Water Services (USA)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 12,
+   "readings": 9998
+  },
+  {
+   "name": "Environment and Climate Change Canada GeoMet",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 9,
+   "readings": 17902
+  },
+  {
+   "name": "Bureau of Meteorology water data (Australia)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 6,
+   "readings": 886
+  },
+  {
+   "name": "GWRC Hilltop (New Zealand)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 8,
+   "readings": 15309
+  },
+  {
+   "name": "ANA telemetria (Brazil)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 6,
+   "readings": 4119
+  },
+  {
+   "name": "GloFAS modelled discharge via Open-Meteo Flood API (labelled modelled, not gauges)",
+   "what": "stations + readings, last 7 days (modelled: 30 days daily)",
+   "stations": 76,
+   "readings": 2508
+  }
+ ],
+ "stations_total_incl_uk": 210,
+ "countries_incl_uk": 55,
+ "continents": [
+  "Africa",
+  "Asia",
+  "Europe",
+  "North America",
+  "Oceania",
+  "South America"
+ ],
+ "note": "Antarctica has no rivers or gauges. India CWC geo-blocks non-Indian IPs with no public API; Bangladesh FFWC, France Hub'Eau, South Africa DWS returned 403 and Norway NVE needs a key, so major rivers there show GloFAS modelled discharge, labelled as modelled. Reference/warning/danger levels only where the agency publishes them; never invented."
+}

@@ -1,0 +1,3 @@
+# Optional production transform engine. Needs a Java 17+ JDK installed.
+# The pipeline runs fully without this (local pandas/pyarrow engine).
+pyspark>=3.5

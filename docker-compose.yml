@@ -1,0 +1,28 @@
+# Optional production monitoring stack: PostgreSQL + Grafana.
+# The basic localhost run needs NONE of this (see README).
+# Usage: docker compose up -d   then open http://localhost:3000 (admin/admin)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: floodwatch
+      POSTGRES_USER: floodwatch
+      POSTGRES_PASSWORD: floodwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - floodwatch_pg:/var/lib/postgresql/data
+  grafana:
+    image: grafana/grafana:latest
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+volumes:
+  floodwatch_pg:

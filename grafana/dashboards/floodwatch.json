@@ -1,0 +1,308 @@
+{
+  "title": "FloodWatch Pipeline Monitoring",
+  "uid": "floodwatch-monitoring",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Last run status",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT status FROM pipeline_runs ORDER BY id DESC LIMIT 1",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Quality verdict",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT quality_verdict FROM pipeline_runs ORDER BY id DESC LIMIT 1",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Active alerts",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS active_alerts FROM alerts WHERE active",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Gauges above typical high",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) FROM station_current WHERE status IN ('above_typical','extreme')",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Clean readings in warehouse",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) FROM readings",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Quarantined rows",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) FROM quarantine",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Newest reading",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT MAX(ts) AS newest_reading FROM readings",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Pipeline runs (recent)",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT id, started_at, trigger, engine, status, rows_bronze, rows_silver, rows_quarantine, quality_verdict FROM pipeline_runs ORDER BY id DESC LIMIT 20",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "title": "Stations by status",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT status, COUNT(*) AS stations FROM station_current GROUP BY status",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "title": "Active alerts detail",
+      "type": "table",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch-warehouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT station_id, rule, severity, message, last_seen FROM alerts WHERE active ORDER BY last_seen DESC",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "type": "table",
+      "title": "Source health by country (all covered countries)",
+      "datasource": {
+        "type": "postgres",
+        "uid": "floodwatch"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "rawSql": "WITH latest_health AS (\n  SELECT DISTINCT ON (source) source, status, message, checked_at\n  FROM source_health ORDER BY source, id DESC\n), country_totals AS (\n  SELECT s.country, s.continent, COUNT(DISTINCT s.station_id) AS stations,\n         COUNT(r.ts) AS readings, MAX(r.ts) AS latest_reading_ts,\n         STRING_AGG(DISTINCT s.source, ', ') AS sources\n  FROM stations s LEFT JOIN readings r ON r.station_id = s.station_id\n  WHERE s.country <> '' GROUP BY s.country, s.continent\n)\nSELECT c.country, c.continent, c.stations, c.readings, c.latest_reading_ts,\n       c.sources,\n       CASE WHEN BOOL_OR(h.status = 'failed') AND c.readings > 0 THEN 'warning - last good data'\n            WHEN BOOL_OR(h.status = 'failed') THEN 'failed'\n            WHEN BOOL_OR(h.status = 'degraded') THEN 'warning'\n            WHEN BOOL_AND(h.status = 'ok') THEN 'ok' ELSE 'stored' END AS status,\n       STRING_AGG(DISTINCT NULLIF(h.message, ''), ' ') AS message\nFROM country_totals c\nLEFT JOIN stations s ON s.country = c.country\nLEFT JOIN latest_health h ON h.source = s.source\nGROUP BY c.country, c.continent, c.stations, c.readings, c.latest_reading_ts, c.sources\nORDER BY c.continent, c.country",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}
