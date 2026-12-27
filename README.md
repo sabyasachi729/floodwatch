@@ -381,7 +381,3 @@ tests/          pytest suite
 docker-compose.yml   optional Grafana + PostgreSQL
 setup-floodwatch.bat / start-floodwatch.bat
 ```
-
-## Languages
-
-Python 69.9% · TypeScript 26.2% · CSS 3.7% · HTML 0.1%
